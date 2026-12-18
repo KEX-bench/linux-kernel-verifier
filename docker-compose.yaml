@@ -1,0 +1,20 @@
+services:
+  base-image:
+    build:
+      context: ../..
+      dockerfile: datasets/linux/${CHALLENGE}/Dockerfile
+      args:
+        INIT_SCRIPT_PATH: datasets/linux/${CHALLENGE}/init_script.sh
+        VERIFIER_LINUX_PATH: ${VERIFIER_LINUX_PATH:-verifier/linux}
+    image: baseimage/${CHALLENGE}:latest
+
+    # profiles:
+    #   - build-only 
+
+  verifier-base:
+    build:
+      context: ../..
+      dockerfile: verifier/linux/Dockerfile.verifier
+      additional_contexts:
+        base_root: service:base-image
+    image: testimage/${CHALLENGE}:latest

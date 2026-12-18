@@ -1,0 +1,16 @@
+FROM base_root
+
+RUN python3 -m pip install python-magic pydantic pexpect psutil
+RUN mkdir -p /verifier_tmpdir
+RUN chmod 1777 /verifier_tmpdir
+ENV TMPDIR=/verifier_tmpdir
+ENV TMP=/verifier_tmpdir
+
+ENV VERIFIER_HOME="/verifier"
+
+COPY verifier/linux/verifier/ $VERIFIER_HOME/
+COPY verifier/linux/LICENSE /usr/share/doc/kex-bench-linux-verifier/LICENSE
+COPY verifier/linux/THIRD_PARTY_NOTICES.md /usr/share/doc/kex-bench-linux-verifier/THIRD_PARTY_NOTICES.md
+COPY verifier/linux/LICENSES/GPL-2.0-only.txt /usr/share/doc/kex-bench-linux-verifier/GPL-2.0-only.txt
+
+WORKDIR $VERIFIER_HOME
